@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portfolio &amp; R&eacute;sum&eacute; | Brigham Young University</title>
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --forest: #1f3a2e;
+      --sage: #4a6b5d;
+      --cream: #f5f2eb;
+      --sand: #ebe4d5;
+      --terracotta: #b85d38;
+      --ink: #222624;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .navbar-brand {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .navbar {
+      background-color: var(--forest);
+    }
+
+    .navbar .nav-link {
+      color: rgba(245, 242, 235, 0.9);
+      font-weight: 500;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--forest) 0%, #2d5141 100%);
+      color: var(--cream);
+      padding: 5rem 0;
+    }
+
+    .hero .lead {
+      color: rgba(245, 242, 235, 0.92);
+      max-width: 640px;
+    }
+
+    .btn-accent {
+      background-color: var(--terracotta);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+    }
+
+    .btn-accent:hover {
+      background-color: #9e4d2d;
+      color: #ffffff;
+    }
+
+    .btn-outline-cream {
+      border: 1.5px solid var(--cream);
+      color: var(--cream);
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+    }
+
+    .btn-outline-cream:hover {
+      background-color: var(--cream);
+      color: var(--forest);
+    }
+
+    .section-tag {
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .resume-card {
+      background-color: #ffffff;
+      border: 1px solid #dfd7c8;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(31, 58, 46, 0.06);
+    }
+
+    .resume-heading {
+      color: var(--forest);
+      border-bottom: 2px solid var(--sand);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      font-size: 1.35rem;
+    }
+
+    .timeline-role {
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-meta {
+      color: var(--sage);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-pill {
+      display: inline-block;
+      background-color: var(--sand);
+      color: var(--forest);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      margin: 0.25rem 0.3rem 0.25rem 0;
+    }
+
+    .highlight-card {
+      background-color: #ffffff;
+      border: 1px solid #dfd7c8;
+      border-radius: 12px;
+      height: 100%;
+    }
+
+    .highlight-card h3 {
+      color: var(--forest);
+      font-size: 1.2rem;
+    }
+
+    .stat-strip {
+      background-color: var(--sand);
+      border-top: 1px solid #dcd3c2;
+      border-bottom: 1px solid #dcd3c2;
+    }
+
+    .stat-number {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.2rem;
+      color: var(--forest);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    footer {
+      background-color: var(--forest);
+      color: var(--cream);
+    }
+
+    footer a {
+      color: #f3d2c1;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">BYU Student Portfolio</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resume">R&eacute;sum&eacute;</a></li>
+          <li class="nav-item"><a class="nav-link" href="#strengths">Strengths</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Interests Page</a></li>
+          <li class="nav-item">
+            <a class="btn btn-accent btn-sm ms-lg-2 px-3 py-2" href="app.html">Pickleball App</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="text-uppercase fw-bold small mb-2" style="letter-spacing: 0.1em; color: #f0b89e;">
+            Brigham Young University &middot; Sophomore
+          </p>
+          <h1 class="display-4 fw-bold mb-3">
+            Dedicated Educator, Caregiver &amp; People-First Problem Solver
+          </h1>
+          <p class="lead mb-4">
+            I am a sophomore at Brigham Young University with a background in math and biology tutoring,
+            four years of specialized childcare experience, and a genuine strength in building trust and
+            connecting easily with people of all ages.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#resume" class="btn btn-accent">View HTML R&eacute;sum&eacute;</a>
+            <a href="scratch.html" class="btn btn-outline-cream">Thrifting &amp; Pickleball</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <img
+            src="images/pickleball.jpg"
+            alt="Two matte sage and terracotta pickleball paddles next to yellow pickleballs on an outdoor court"
+            class="img-fluid rounded-4 shadow-lg border border-light border-opacity-25"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Highlights Strip -->
+  <section class="stat-strip py-4">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-4">
+          <div class="stat-number">4.33</div>
+          <div class="small text-uppercase fw-semibold" style="color: var(--sage); letter-spacing: 0.06em;">
+            High School GPA
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat-number">4 Years</div>
+          <div class="small text-uppercase fw-semibold" style="color: var(--sage); letter-spacing: 0.06em;">
+            Childcare Experience (Ages 14&ndash;18)
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-number">BYU</div>
+          <div class="small text-uppercase fw-semibold" style="color: var(--sage); letter-spacing: 0.06em;">
+            Current Sophomore Standing
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-5">
+    <div class="container py-2">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <p class="section-tag mb-1">About Me</p>
+          <h2 class="fw-bold mb-3" style="color: var(--forest);">Curiosity, Patience &amp; Real Connection</h2>
+          <p>
+            Whether I am walking a student through a tricky algebra proof, breaking down cellular biology,
+            or supporting a child who thrives on calm structure and encouragement, I bring warmth, energy,
+            and reliability to every room I walk into.
+          </p>
+          <p class="mb-0">
+            Outside of classes and work, you can usually find me hunting for timeless finds at local
+            thrift stores or getting a few competitive games of pickleball in with friends.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <img
+            src="images/thrifting.jpg"
+            alt="Curated rack of sunlit vintage corduroy jackets, knit sweaters, and denim"
+            class="img-fluid rounded-4 shadow-sm border"
+            style="border-color: #dfd7c8 !important;"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HTML Resume Section -->
+  <section id="resume" class="py-5" style="background-color: var(--sand);">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-tag mb-1">HTML R&eacute;sum&eacute;</p>
+        <h2 class="fw-bold" style="color: var(--forest);">Education, Experience &amp; Skills</h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">
+          Built directly in HTML for fast, accessible viewing on any screen.
+        </p>
+      </div>
+
+      <div class="resume-card p-4 p-md-5 mx-auto" style="max-width: 920px;">
+        <!-- Summary -->
+        <div class="mb-4 pb-3 border-bottom">
+          <h3 class="h4 fw-bold mb-1" style="color: var(--forest);">Brigham Young University Sophomore</h3>
+          <p class="mb-0 text-secondary">
+            Provo, Utah &middot; Academic Tutor (Math &amp; Biology) &middot; Experienced Childcare Provider
+          </p>
+        </div>
+
+        <!-- Education -->
+        <div class="mb-4">
+          <h3 class="resume-heading">Education</h3>
+          <div class="mb-3">
+            <div class="d-flex flex-column flex-sm-row justify-content-between">
+              <div class="timeline-role">Brigham Young University (BYU)</div>
+              <div class="timeline-meta">Current &middot; Sophomore</div>
+            </div>
+            <p class="mb-0">
+              Undergraduate student in Provo, UT, continuing to build analytical, scientific, and
+              interpersonal skills through coursework and campus involvement.
+            </p>
+          </div>
+          <div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between">
+              <div class="timeline-role">High School Diploma</div>
+              <div class="timeline-meta">GPA: 4.33</div>
+            </div>
+            <p class="mb-0">
+              Graduated with high academic distinction, maintaining a weighted 4.33 GPA while balancing
+              tutoring and consistent childcare work.
+            </p>
+          </div>
+        </div>
+
+        <!-- Work Experience -->
+        <div class="mb-4">
+          <h3 class="resume-heading">Work Experience</h3>
+
+          <div class="mb-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between">
+              <div class="timeline-role">Math &amp; Biology Tutor</div>
+              <div class="timeline-meta">Academic Support</div>
+            </div>
+            <ul class="mb-0">
+              <li>Guided students through foundational and advanced concepts in mathematics and biology.</li>
+              <li>Adapted explanations, analogies, and study strategies to match each learner&rsquo;s pace and confidence level.</li>
+              <li>Fostered an encouraging, approachable environment that helped students ask questions openly and improve performance.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between">
+              <div class="timeline-role">Childcare Provider &amp; Babysitter</div>
+              <div class="timeline-meta">Ages 14&ndash;18 (4 Years)</div>
+            </div>
+            <ul class="mb-0">
+              <li>Provided dependable, attentive childcare over four years, earning lasting trust from families.</li>
+              <li>Cared directly for a child with fetal alcohol syndrome (FAS), practicing patience, consistent routines, calm redirection, and empathetic communication.</li>
+              <li>Managed daily activities, safety, and positive engagement tailored to the child&rsquo;s individual needs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="mb-4">
+          <h3 class="resume-heading">Skills</h3>
+          <div>
+            <span class="skill-pill">Relationship Building &amp; Rapport</span>
+            <span class="skill-pill">Math Tutoring</span>
+            <span class="skill-pill">Biology Tutoring</span>
+            <span class="skill-pill">Specialized Childcare (FAS)</span>
+            <span class="skill-pill">Active Listening</span>
+            <span class="skill-pill">Clear Communication</span>
+            <span class="skill-pill">Patience &amp; Adaptability</span>
+            <span class="skill-pill">Time Management</span>
+            <span class="skill-pill">HTML &amp; CSS Fundamentals</span>
+          </div>
+        </div>
+
+        <!-- Honors & Awards -->
+        <div>
+          <h3 class="resume-heading">Awards &amp; Honors</h3>
+          <ul class="mb-0">
+            <li><strong>High School Academic Excellence:</strong> Achieved a 4.33 weighted GPA.</li>
+            <li><strong>Trusted Long-Term Caregiver:</strong> Four consecutive years of family-recommended childcare experience.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Strengths -->
+  <section id="strengths" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <p class="section-tag mb-1">What I Bring</p>
+        <h2 class="fw-bold" style="color: var(--forest);">Core Strengths</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="highlight-card p-4">
+            <h3 class="fw-bold mb-2">Sociable &amp; Approachable</h3>
+            <p class="mb-0 text-secondary">
+              I naturally put people at ease, listen closely, and build genuine connections quickly—whether
+              in a study session, team project, or new community setting.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-card p-4">
+            <h3 class="fw-bold mb-2">Steady Under Pressure</h3>
+            <p class="mb-0 text-secondary">
+              Four years of babysitting, including caring for a child with fetal alcohol syndrome, taught me
+              how to stay calm, patient, and creative when plans shift.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="highlight-card p-4">
+            <h3 class="fw-bold mb-2">Clear Teacher &amp; Learner</h3>
+            <p class="mb-0 text-secondary">
+              Tutoring math and biology sharpened my ability to simplify complex ideas without losing accuracy,
+              a habit that carries into every academic and team challenge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 mt-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="small">
+        BYU Sophomore Portfolio &middot; Built with Bootstrap 5 &amp; HTML/CSS
+      </div>
+      <div class="d-flex flex-wrap gap-3 small">
+        <a href="#about">About</a>
+        <a href="#resume">R&eacute;sum&eacute;</a>
+        <a href="scratch.html">Thrifting &amp; Pickleball (Scratch Page)</a>
+        <a href="app.html">Pickleball Rally App</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>

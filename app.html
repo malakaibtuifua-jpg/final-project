@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickleball Rally Arcade | Single-File Web App</title>
+  <style>
+    :root {
+      --forest: #1c382c;
+      --court-outer: #2d5548;
+      --court-inner: #3c7380;
+      --kitchen: #2e5d68;
+      --cream: #f4f1ea;
+      --terracotta: #c2643a;
+      --ball: #f3e03b;
+      --sage: #8bb39d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #172d24 0%, #244739 100%);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background-color: rgba(17, 34, 27, 0.92);
+      border-bottom: 2px solid var(--terracotta);
+    }
+
+    .topbar-title {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topbar a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 241, 234, 0.25);
+      transition: background-color 0.2s ease;
+    }
+
+    .topbar a:hover {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .game-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 22px auto 34px auto;
+      padding: 0 18px;
+      flex: 1;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-card {
+      background-color: rgba(244, 241, 234, 0.1);
+      border: 1px solid rgba(244, 241, 234, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .score-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d6dfd9;
+      font-weight: 700;
+    }
+
+    .score-value {
+      font-family: Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: bold;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .score-value.accent {
+      color: var(--ball);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      background-color: rgba(17, 34, 27, 0.65);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 241, 234, 0.15);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 241, 234, 0.28);
+      background-color: rgba(244, 241, 234, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: rgba(244, 241, 234, 0.24);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.active {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    button.primary-btn {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      padding: 10px 22px;
+      font-size: 1rem;
+    }
+
+    button.primary-btn:hover {
+      background-color: #a44e29;
+    }
+
+    .court-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid rgba(244, 241, 234, 0.8);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      background-color: var(--court-outer);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: none;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(18, 36, 29, 0.82);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .overlay h1 {
+      font-family: Georgia, serif;
+      font-size: 2.15rem;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+    }
+
+    .overlay p {
+      max-width: 480px;
+      color: #e4eae6;
+      margin: 0 0 20px 0;
+      font-size: 1rem;
+    }
+
+    .hint-bar {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #d3ddd7;
+    }
+
+    .hint-bar kbd {
+      background-color: rgba(244, 241, 234, 0.16);
+      border: 1px solid rgba(244, 241, 234, 0.3);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .scoreboard {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .overlay h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Pickleball Rally Arcade</div>
+    <nav>
+      <a href="scratch.html">&larr; Back to Scratch Page</a>
+      <a href="index.html">Professional R&eacute;sum&eacute;</a>
+    </nav>
+  </header>
+
+  <main class="game-shell">
+    <section class="scoreboard" aria-label="Game Scoreboard">
+      <div class="score-card">
+        <div class="score-label">You</div>
+        <div class="score-value" id="playerScore">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">AI Opponent</div>
+        <div class="score-value" id="aiScore">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Current Rally</div>
+        <div class="score-value accent" id="rallyCount">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Best Rally</div>
+        <div class="score-value accent" id="bestRally">0</div>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Game Controls">
+      <div class="btn-group">
+        <span style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #d6dfd9; margin-right: 4px;">
+          Level:
+        </span>
+        <button type="button" class="diff-btn" data-level="casual">Casual</button>
+        <button type="button" class="diff-btn active" data-level="league">League</button>
+        <button type="button" class="diff-btn" data-level="pro">Pro</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="soundBtn">Sound: On</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="restartBtn">New Match</button>
+      </div>
+    </section>
+
+    <div class="court-wrapper">
+      <canvas id="court" width="900" height="500"></canvas>
+      <div class="overlay" id="overlay">
+        <h1 id="overlayTitle">Pickleball Rally Arcade</h1>
+        <p id="overlayText">
+          First to <strong>7 points</strong> wins the match. Move your paddle with your mouse,
+          touchscreen, or arrow keys. Hold <kbd>Space</kbd> (or click) right as you hit the ball
+          for a fast <strong>Power Smash</strong>!
+        </p>
+        <button type="button" class="primary-btn" id="startBtn">Serve First Ball</button>
+      </div>
+    </div>
+
+    <p class="hint-bar">
+      Controls: Move mouse / touch or press <kbd>W</kbd>/<kbd>S</kbd> or <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> &middot;
+      Press <kbd>Space</kbd> or click to <strong>Power Smash</strong> &middot;
+      <kbd>P</kbd> to pause
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('court');
+      const ctx = canvas.getContext('2d');
+
+      const playerScoreEl = document.getElementById('playerScore');
+      const aiScoreEl = document.getElementById('aiScore');
+      const rallyCountEl = document.getElementById('rallyCount');
+      const bestRallyEl = document.getElementById('bestRally');
+
+      const overlay = document.getElementById('overlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayText = document.getElementById('overlayText');
+      const startBtn = document.getElementById('startBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const diffButtons = document.querySelectorAll('.diff-btn');
+
+      const WIN_SCORE = 7;
+      const STORAGE_KEY = 'pickleball_best_rally_v1';
+
+      const difficulties = {
+        casual: { aiSpeed: 4.1, baseBallSpeed: 5.5, maxSpeed: 9.8, aiMistake: 28 },
+        league: { aiSpeed: 5.6, baseBallSpeed: 6.4, maxSpeed: 12.0, aiMistake: 14 },
+        pro: { aiSpeed: 7.4, baseBallSpeed: 7.2, maxSpeed: 14.2, aiMistake: 5 }
+      };
+
+      let currentLevel = 'league';
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      let state = {
+        running: false,
+        paused: false,
+        playerScore: 0,
+        aiScore: 0,
+        rally: 0,
+        bestRally: Number(localStorage.getItem(STORAGE_KEY) || 0),
+        smashFlash: 0,
+        smashQueued: false,
+        bannerText: '',
+        bannerTimer: 0
+      };
+
+      bestRallyEl.textContent = state.bestRally;
+
+      const paddleW = 14;
+      const paddleH = 92;
+
+      const player = { x: 46, y: canvas.height / 2 - paddleH / 2, w: paddleW, h: paddleH, targetY: canvas.height / 2 };
+      const ai = { x: canvas.width - 46 - paddleW, y: canvas.height / 2 - paddleH / 2, w: paddleW, h: paddleH };
+
+      const ball = {
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        r: 10,
+        vx: 0,
+        vy: 0,
+        trail: [],
+        isSmash: false
+      };
+
+      const keys = { up: false, down: false };
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function showBanner(text, duration = 65) {
+        state.bannerText = text;
+        state.bannerTimer = duration;
+      }
+
+      function updateScoreUI() {
+        playerScoreEl.textContent = state.playerScore;
+        aiScoreEl.textContent = state.aiScore;
+        rallyCountEl.textContent = state.rally;
+        bestRallyEl.textContent = state.bestRally;
+      }
+
+      function resetBall(towardsPlayer = false) {
+        const cfg = difficulties[currentLevel];
+        ball.x = canvas.width / 2;
+        ball.y = canvas.height / 2 + (Math.random() * 80 - 40);
+        const angle = (Math.random() * 0.52 - 0.26);
+        const dir = towardsPlayer ? -1 : 1;
+        ball.vx = Math.cos(angle) * cfg.baseBallSpeed * dir;
+        ball.vy = Math.sin(angle) * cfg.baseBallSpeed;
+        ball.trail = [];
+        ball.isSmash = false;
+      }
+
+      function startMatch() {
+        state.playerScore = 0;
+        state.aiScore = 0;
+        state.rally = 0;
+        state.running = true;
+        state.paused = false;
+        pauseBtn.textContent = 'Pause';
+        overlay.classList.add('hidden');
+        updateScoreUI();
+        resetBall(Math.random() > 0.5);
+        showBanner('Game On — First to 7!', 80);
+        playTone(520, 0.14, 'triangle', 0.09);
+      }
+
+      function endMatch(playerWon) {
+        state.running = false;
+        overlayTitle.textContent = playerWon ? 'You Won the Match!' : 'AI Took This Match';
+        overlayText.innerHTML =
+          `Final score: <strong>${state.playerScore} &ndash; ${state.aiScore}</strong>. ` +
+          `Your best rally streak is <strong>${state.bestRally}</strong> hits.`;
+        startBtn.textContent = 'Play Again';
+        overlay.classList.remove('hidden');
+        playTone(playerWon ? 660 : 220, 0.32, 'triangle', 0.1);
+      }
+
+      function handlePoint(playerScored) {
+        state.rally = 0;
+        if (playerScored) {
+          state.playerScore += 1;
+          showBanner('Point! You Scored', 65);
+          playTone(580, 0.16, 'triangle', 0.09);
+        } else {
+          state.aiScore += 1;
+          showBanner('AI Point', 65);
+          playTone(250, 0.18, 'sawtooth', 0.06);
+        }
+        updateScoreUI();
+
+        if (state.playerScore >= WIN_SCORE) {
+          endMatch(true);
+        } else if (state.aiScore >= WIN_SCORE) {
+          endMatch(false);
+        } else {
+          resetBall(!playerScored);
+        }
+      }
+
+      function increaseRally() {
+        state.rally += 1;
+        if (state.rally > state.bestRally) {
+          state.bestRally = state.rally;
+          localStorage.setItem(STORAGE_KEY, String(state.bestRally));
+        }
+        updateScoreUI();
+      }
+
+      function drawCourt() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const padX = 28;
+        const padY = 24;
+        const innerW = w - padX * 2;
+        const innerH = h - padY * 2;
+        const midX = w / 2;
+        const kitchenW = 115;
+
+        // Outer apron
+        ctx.fillStyle = '#2d5548';
+        ctx.fillRect(0, 0, w, h);
+
+        // Main playing surface
+        ctx.fillStyle = '#3c7380';
+        ctx.fillRect(padX, padY, innerW, innerH);
+
+        // Non-volley zones ("The Kitchen")
+        ctx.fillStyle = '#2e5d68';
+        ctx.fillRect(midX - kitchenW, padY, kitchenW * 2, innerH);
+
+        // Court lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(padX, padY, innerW, innerH);
+
+        // Kitchen lines
+        ctx.beginPath();
+        ctx.moveTo(midX - kitchenW, padY);
+        ctx.lineTo(midX - kitchenW, h - padY);
+        ctx.moveTo(midX + kitchenW, padY);
+        ctx.lineTo(midX + kitchenW, h - padY);
+        ctx.stroke();
+
+        // Service centerlines (left and right of kitchen)
+        ctx.beginPath();
+        ctx.moveTo(padX, h / 2);
+        ctx.lineTo(midX - kitchenW, h / 2);
+        ctx.moveTo(midX + kitchenW, h / 2);
+        ctx.lineTo(w - padX, h / 2);
+        ctx.stroke();
+
+        // Center net
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244, 241, 234, 0.95)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 7]);
+        ctx.beginPath();
+        ctx.moveTo(midX, 10);
+        ctx.lineTo(midX, h - 10);
+        ctx.stroke();
+        ctx.restore();
+
+        // Subtle "KITCHEN" labels
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.font = 'bold 12px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('KITCHEN', midX - kitchenW / 2, h - 36);
+        ctx.fillText('KITCHEN', midX + kitchenW / 2, h - 36);
+      }
+
+      function drawPaddle(p, fill, border) {
+        const radius = 6;
+        ctx.save();
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, p.h, radius);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBall() {
+        // Motion trail
+        for (let i = 0; i < ball.trail.length; i++) {
+          const t = ball.trail[i];
+          const alpha = ((i + 1) / ball.trail.length) * (ball.isSmash ? 0.45 : 0.25);
+          ctx.fillStyle = ball.isSmash
+            ? `rgba(255, 138, 91, ${alpha})`
+            : `rgba(243, 224, 59, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, ball.r * ((i + 1) / ball.trail.length) * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Main ball
+        ctx.fillStyle = ball.isSmash ? '#ff9f5a' : '#f3e03b';
+        ctx.strokeStyle = '#9b8d10';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Perforated pickleball holes
+        ctx.fillStyle = 'rgba(130, 118, 12, 0.55)';
+        ctx.beginPath();
+        ctx.arc(ball.x - 3, ball.y - 3, 1.7, 0, Math.PI * 2);
+        ctx.arc(ball.x + 3.5, ball.y - 1.5, 1.5, 0, Math.PI * 2);
+        ctx.arc(ball.x - 1, ball.y + 3.5, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function update() {
+        if (!state.running || state.paused) return;
+
+        const cfg = difficulties[currentLevel];
+
+        // Player keyboard movement
+        const keySpeed = 8;
+        if (keys.up) player.targetY -= keySpeed;
+        if (keys.down) player.targetY += keySpeed;
+
+        player.targetY = Math.max(24 + paddleH / 2, Math.min(canvas.height - 24 - paddleH / 2, player.targetY));
+        player.y += (player.targetY - paddleH / 2 - player.y) * 0.35;
+
+        // AI tracking with gentle human-like lag
+        const aiCenter = ai.y + ai.h / 2;
+        const target = ball.vx > 0
+          ? ball.y + Math.sin(ball.x * 0.03) * cfg.aiMistake
+          : canvas.height / 2;
+        const delta = target - aiCenter;
+        if (Math.abs(delta) > 4) {
+          ai.y += Math.sign(delta) * Math.min(Math.abs(delta), cfg.aiSpeed);
+        }
+        ai.y = Math.max(24, Math.min(canvas.height - 24 - ai.h, ai.y));
+
+        // Move ball
+        ball.trail.push({ x: ball.x, y: ball.y });
+        if (ball.trail.length > 9) ball.trail.shift();
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Top / bottom bounce
+        if (ball.y - ball.r <= 24) {
+          ball.y = 24 + ball.r;
+          ball.vy *= -1;
+          playTone(300, 0.06, 'sine', 0.05);
+        } else if (ball.y + ball.r >= canvas.height - 24) {
+          ball.y = canvas.height - 24 - ball.r;
+          ball.vy *= -1;
+          playTone(300, 0.06, 'sine', 0.05);
+        }
+
+        // Player paddle collision
+        if (
+          ball.vx < 0 &&
+          ball.x - ball.r <= player.x + player.w &&
+          ball.x + ball.r >= player.x &&
+          ball.y >= player.y - 6 &&
+          ball.y <= player.y + player.h + 6
+        ) {
+          const hitNorm = (ball.y - (player.y + player.h / 2)) / (player.h / 2);
+          const angle = hitNorm * 0.9;
+          let speed = Math.min(Math.hypot(ball.vx, ball.vy) + 0.35, cfg.maxSpeed);
+
+          if (state.smashQueued) {
+            speed = Math.min(speed + 2.8, cfg.maxSpeed + 2.2);
+            ball.isSmash = true;
+            state.smashFlash = 14;
+            state.smashQueued = false;
+            showBanner('POWER SMASH!', 42);
+            playTone(740, 0.14, 'square', 0.06);
+          } else {
+            ball.isSmash = false;
+            playTone(460, 0.08, 'triangle', 0.08);
+          }
+
+          ball.vx = Math.cos(angle) * speed;
+          ball.vy = Math.sin(angle) * speed;
+          ball.x = player.x + player.w + ball.r;
+          increaseRally();
+        }
+
+        // AI paddle collision
+        if (
+          ball.vx > 0 &&
+          ball.x + ball.r >= ai.x &&
+          ball.x - ball.r <= ai.x + ai.w &&
+          ball.y >= ai.y - 6 &&
+          ball.y <= ai.y + ai.h + 6
+        ) {
+          const hitNorm = (ball.y - (ai.y + ai.h / 2)) / (ai.h / 2);
+          const angle = hitNorm * 0.85;
+          const speed = Math.min(Math.hypot(ball.vx, ball.vy) + 0.25, cfg.maxSpeed);
+          ball.vx = -Math.cos(angle) * speed;
+          ball.vy = Math.sin(angle) * speed;
+          ball.x = ai.x - ball.r;
+          ball.isSmash = false;
+          playTone(390, 0.08, 'triangle', 0.07);
+          increaseRally();
+        }
+
+        // Scoring checks
+        if (ball.x + ball.r < 0) {
+          handlePoint(false);
+        } else if (ball.x - ball.r > canvas.width) {
+          handlePoint(true);
+        }
+
+        if (state.smashFlash > 0) state.smashFlash -= 1;
+        if (state.bannerTimer > 0) state.bannerTimer -= 1;
+      }
+
+      function render() {
+        drawCourt();
+
+        if (state.smashFlash > 0) {
+          ctx.fillStyle = `rgba(255, 165, 95, ${state.smashFlash * 0.015})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Player paddle (terracotta) & AI paddle (sage)
+        drawPaddle(player, state.smashQueued ? '#ff9f5a' : '#c2643a', '#f4f1ea');
+        drawPaddle(ai, '#8bb39d', '#1c382c');
+
+        drawBall();
+
+        if (state.bannerTimer > 0 && state.bannerText) {
+          ctx.save();
+          ctx.font = 'bold 26px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(17, 34, 27, 0.58)';
+          ctx.fillRect(canvas.width / 2 - 150, 44, 300, 42);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(state.bannerText, canvas.width / 2, 73);
+          ctx.restore();
+        }
+      }
+
+      function loop() {
+        update();
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      // Pointer controls (mouse + touch)
+      function movePointer(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleY = canvas.height / rect.height;
+        player.targetY = (clientY - rect.top) * scaleY;
+      }
+
+      canvas.addEventListener('mousemove', (e) => movePointer(e.clientY));
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          movePointer(e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('mousedown', () => {
+        if (state.running && !state.paused) state.smashQueued = true;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') keys.up = true;
+        if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') keys.down = true;
+        if (e.key === ' ') {
+          e.preventDefault();
+          if (state.running && !state.paused) state.smashQueued = true;
+        }
+        if (e.key.toLowerCase() === 'p' && state.running) {
+          togglePause();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') keys.down = false;
+      });
+
+      function togglePause() {
+        if (!state.running) return;
+        state.paused = !state.paused;
+        pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
+      }
+
+      startBtn.addEventListener('click', startMatch);
+      restartBtn.addEventListener('click', startMatch);
+      pauseBtn.addEventListener('click', togglePause);
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+      });
+
+      diffButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          diffButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLevel = btn.dataset.level;
+          if (state.running) {
+            showBanner(`Level: ${btn.textContent}`, 55);
+          }
+        });
+      });
+
+      resetBall(false);
+      loop();
+    })();
+  </script>
+</body>
+</html>

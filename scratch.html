@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thrifting &amp; Pickleball | From-Scratch Page</title>
+  <link rel="stylesheet" href="styles/scratch.css" />
+</head>
+<body id="top">
+  <!-- Positioned Navigation Div -->
+  <div class="site-nav">
+    <div class="nav-brand">Thrifting &amp; Pickleball</div>
+    <div class="nav-links">
+      <a href="#routine">My Routine</a>
+      <a href="#video">Pickleball Guide</a>
+      <a href="#data">Fashion Data</a>
+      <a href="index.html">Professional R&eacute;sum&eacute;</a>
+      <a href="app.html" class="nav-highlight">Play Pickleball App</a>
+    </div>
+  </div>
+
+  <!-- Positioned Hero Div -->
+  <div class="hero-box">
+    <div class="hero-eyebrow">From-Scratch HTML &amp; CSS Page</div>
+    <h1>Good Finds on the Rack.<br />Fast Rallies on the Court.</h1>
+    <p class="hero-subtitle">
+      Two of my favorite ways to spend a free afternoon in Provo are hunting for one-of-a-kind
+      pieces at local thrift stores and meeting friends for competitive pickleball games.
+    </p>
+    <div class="anchor-row">
+      <a class="anchor-btn" href="#hobbies">Explore Both Hobbies</a>
+      <a class="anchor-btn" href="#routine">Jump to Routine List</a>
+      <a class="anchor-btn" href="#video">Jump to Video</a>
+      <a class="anchor-btn" href="#data">Jump to Live Tableau Chart</a>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <!-- Positioned Two-Column Hobby Grid Div -->
+    <div id="hobbies" class="two-col">
+      <div class="hobby-card">
+        <img
+          src="images/pickleball.jpg"
+          alt="Sage green and terracotta pickleball paddles next to yellow perforated balls on an outdoor court"
+        />
+        <div class="hobby-card-body">
+          <div class="card-label">On the Court</div>
+          <h2>Pickleball</h2>
+          <p>
+            Pickleball is easy to pick up, social from the very first rally, and surprisingly
+            strategic once you learn the soft game at the kitchen line. It is one of the best ways
+            to stay active and meet new people.
+          </p>
+        </div>
+      </div>
+
+      <div class="hobby-card">
+        <img
+          src="images/thrifting.jpg"
+          alt="Curated thrift store clothing rack with corduroy jackets, knit sweaters, and vintage denim"
+        />
+        <div class="hobby-card-body">
+          <div class="card-label">On the Rack</div>
+          <h2>Thrifting</h2>
+          <p>
+            Thrifting turns shopping into a treasure hunt. Beyond saving money on a college budget,
+            giving quality clothes a second life keeps durable pieces in rotation and reduces waste
+            from fast fashion.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web App Callout Div -->
+    <div class="app-callout">
+      <div>
+        <h3>Want to test your reflexes?</h3>
+        <p>
+          Try the single-file <strong>Pickleball Rally Arcade</strong> web app built for this project—choose
+          a difficulty level, rally against the AI, and beat your best streak.
+        </p>
+      </div>
+      <a class="cta-button" href="app.html">Launch Pickleball App &rarr;</a>
+    </div>
+
+    <!-- Nested List Panel (UL inside OL) -->
+    <div id="routine" class="content-panel">
+      <h2>My Ideal Saturday: Thrifting &amp; Pickleball</h2>
+      <p>Here is how I usually plan a relaxed weekend reset around both hobbies:</p>
+      <ol class="nested-list">
+        <li>Start early with a focused thrift-store run
+          <ul>
+            <li>Check jackets, knitwear, and denim first before the racks get picked over.</li>
+            <li>Inspect fabric weight, seams, and zippers instead of relying only on tags.</li>
+            <li>Bring a reusable tote and stick to pieces I will actually wear all season.</li>
+          </ul>
+        </li>
+        <li>Grab lunch and swap favorite finds with friends
+          <ul>
+            <li>Show off the best deal under $10.</li>
+            <li>Pair an oversized thrifted sweatshirt or vintage tee for court weather.</li>
+          </ul>
+        </li>
+        <li>Head to the courts for open-play pickleball
+          <ul>
+            <li>Warm up with five minutes of slow dinks across the non-volley zone.</li>
+            <li>Rotate partners every game so everyone stays involved and competitive.</li>
+            <li>Work on third-shot drops instead of hitting every ball as hard as possible.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Embedded YouTube Video Panel -->
+    <div id="video" class="content-panel">
+      <h2>Quick Guide: How to Play Pickleball in 5 Minutes</h2>
+      <p>
+        New to pickleball? This short walkthrough covers the court layout, serving rules, scoring,
+        and the kitchen (non-volley zone) so you can jump right into a game.
+      </p>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/pDDwZgepQeE"
+          title="How to Play Pickleball in 5 Minutes"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="caption-note">
+        Having trouble loading the embed locally? YouTube embeds work best once hosted on GitHub Pages,
+        or you can watch directly on
+        <a href="https://www.youtube.com/watch?v=pDDwZgepQeE" target="_blank" rel="noopener noreferrer">YouTube</a>.
+      </p>
+    </div>
+
+    <!-- Live Interactive Tableau Public Visualization Panel -->
+    <div id="data" class="content-panel">
+      <h2>Why Thrifting Matters: Fast Fashion&rsquo;s Environmental Impact</h2>
+      <p>
+        This interactive Tableau Public visualization explores the environmental footprint behind
+        rapid clothing production—one big reason buying secondhand is worth the extra hunt. Hover,
+        click, and filter directly inside the chart below.
+      </p>
+      <div class="tableau-wrapper">
+        <div class="tableauPlaceholder" id="vizFastFashion" style="position: relative; width: 100%;">
+          <noscript>
+            <a href="https://public.tableau.com/app/profile/fergus.smith/viz/FastFashionsEnvironmentalWakeUpCall/Dashboard1">
+              Fast Fashion&rsquo;s Environmental Wake Up Call on Tableau Public
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display: none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+            <param name="embed_code_version" value="3" />
+            <param name="site_root" value="" />
+            <param name="name" value="FastFashionsEnvironmentalWakeUpCall/Dashboard1" />
+            <param name="tabs" value="no" />
+            <param name="toolbar" value="yes" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+          </object>
+        </div>
+        <script type="text/javascript">
+          (function () {
+            var divElement = document.getElementById('vizFastFashion');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            if (divElement.offsetWidth > 800) {
+              vizElement.style.width = '100%';
+              vizElement.style.height = '760px';
+            } else if (divElement.offsetWidth > 500) {
+              vizElement.style.width = '100%';
+              vizElement.style.height = '680px';
+            } else {
+              vizElement.style.width = '100%';
+              vizElement.style.height = '620px';
+            }
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+          })();
+        </script>
+      </div>
+      <p class="caption-note">
+        Interactive visualization via
+        <a
+          href="https://public.tableau.com/app/profile/fergus.smith/viz/FastFashionsEnvironmentalWakeUpCall/Dashboard1"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Tableau Public</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer Navigation -->
+  <div class="footer-bar">
+    <p style="margin: 0 0 8px 0;">Built completely from scratch with HTML &amp; custom CSS (no Bootstrap).</p>
+    <a href="#top">Back to Top &uarr;</a>
+    <a href="index.html">Professional Site &amp; R&eacute;sum&eacute;</a>
+    <a href="app.html">Pickleball Rally App</a>
+  </div>
+</body>
+</html>
